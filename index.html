@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description"
+        content="Modern Professional Resume Builder Web App" />
+
+    <title>Resume Builder</title>
+
+    <!-- GOOGLE FONT -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+
+
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+
+            <h1>
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                Resume Builder
+
+            </h1>
+
+            <p>
+                Build Modern ATS-Friendly Resumes
+            </p>
+
+        </div>
+
+        <div class="nav-right">
+
+            <select id="templateSelect"
+                onchange="changeTemplate()">
+
+                <option value="default">
+                    Default Template
+                </option>
+
+                <option value="modern">
+                    Modern Template
+                </option>
+
+                <option value="dark">
+                    Dark Template
+                </option>
+
+            </select>
+
+            <button id="themeBtn"
+                onclick="toggleTheme()">
+
+                <i class="fa-solid fa-moon"></i>
+
+                Theme
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="content">
+
+
+
+
+        <!-- ================= FORM SECTION ================= -->
+
+        <section class="form-section">
+
+            <!-- TOP BANNER -->
+
+            <div class="top-banner">
+
+                <h2>
+                    Create Your Professional Resume
+                </h2>
+
+                <p>
+                    Fill your information and generate a modern ATS-friendly resume instantly.
+                </p>
+
+            </div>
+
+
+
+
+
+            <!-- PERSONAL INFO -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-user"></i>
+
+                    Personal Information
+
+                </h2>
+
+                <input type="file"
+                    accept="image/*"
+                    onchange="loadImage(event)">
+
+                <input type="text"
+                    id="name"
+                    placeholder="Full Name">
+
+                <input type="email"
+                    id="email"
+                    placeholder="Email Address">
+
+                <input type="text"
+                    id="phone"
+                    placeholder="Phone Number">
+
+                <input type="text"
+                    id="linkedin"
+                    placeholder="LinkedIn Profile URL">
+
+                <input type="text"
+                    id="github"
+                    placeholder="GitHub Profile URL">
+
+                <textarea id="about"
+                    placeholder="Write a short professional summary"></textarea>
+
+            </div>
+
+
+
+
+
+            <!-- SKILLS -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-code"></i>
+
+                    Skills
+
+                </h2>
+
+                <!-- TECHNICAL SKILLS -->
+
+                <h3 class="sub-heading">
+                    Technical Skills
+                </h3>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="techSkillInput"
+                        placeholder="Enter Technical Skill">
+
+                    <button onclick="addTechSkill()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="techSkillsList"></div>
+
+                <!-- SOFT SKILLS -->
+
+                <h3 class="sub-heading">
+                    Soft Skills
+                </h3>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="softSkillInput"
+                        placeholder="Enter Soft Skill">
+
+                    <button onclick="addSoftSkill()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="softSkillsList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- EDUCATION -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-graduation-cap"></i>
+
+                    Education
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="educationInput"
+                        placeholder="Enter Education Details">
+
+                    <button onclick="addEducation()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="educationList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- EXPERIENCE -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-briefcase"></i>
+
+                    Experience
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="experienceInput"
+                        placeholder="Enter Work Experience">
+
+                    <button onclick="addExperience()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="experienceList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- PROJECTS -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-diagram-project"></i>
+
+                    Projects
+
+                </h2>
+
+                <input type="text"
+                    id="projectTitle"
+                    placeholder="Project Name">
+
+                <input type="text"
+                    id="projectTech"
+                    placeholder="Technologies Used">
+
+                <textarea id="projectDescription"
+                    placeholder="Project Description"></textarea>
+
+                <button onclick="addProject()">
+                    Add Project
+                </button>
+
+                <div id="projectList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- CERTIFICATIONS -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-certificate"></i>
+
+                    Certifications
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="certificationInput"
+                        placeholder="Enter Certification">
+
+                    <button onclick="addCertification()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="certificationList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- ACHIEVEMENTS -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-trophy"></i>
+
+                    Achievements
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="achievementInput"
+                        placeholder="Enter Achievement">
+
+                    <button onclick="addAchievement()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="achievementList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- SEMINARS -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-users"></i>
+
+                    Seminars & Conferences
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="seminarInput"
+                        placeholder="Enter Seminar or Conference">
+
+                    <button onclick="addSeminar()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="seminarList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- ACTIVITIES -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-medal"></i>
+
+                    Co-Curricular Activities
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="activityInput"
+                        placeholder="Enter Activity">
+
+                    <button onclick="addActivity()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="activityList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- HOBBIES -->
+
+            <div class="card">
+
+                <h2>
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    Hobbies & Interests
+
+                </h2>
+
+                <div class="row">
+
+                    <input type="text"
+                        id="hobbyInput"
+                        placeholder="Enter Hobby">
+
+                    <button onclick="addHobby()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div id="hobbyList"></div>
+
+            </div>
+
+
+
+
+
+            <!-- BUTTONS -->
+
+            <div class="button-group">
+
+                <button class="generate-btn"
+                    onclick="generateResume()">
+
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                    Generate Resume
+
+                </button>
+
+                <button class="print-btn"
+                    onclick="printResume()">
+
+                    <i class="fa-solid fa-download"></i>
+
+                    Download Resume
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+
+
+
+        <!-- ================= RESUME WRAPPER ================= -->
+
+        <section class="resume-wrapper">
+
+            <!-- TOOLBAR -->
+
+            <div class="resume-toolbar">
+
+                <h3>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Resume Preview
+
+                </h3>
+
+                <button onclick="printResume()">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    Export PDF
+
+                </button>
+
+            </div>
+
+
+
+
+
+            <!-- ================= RESUME SECTION ================= -->
+
+            <section class="resume-section default-template">
+
+
+
+
+                <!-- HEADER -->
+
+                <div class="resume-header">
+
+                    <img id="profilePreview"
+                        src="https://via.placeholder.com/150"
+                        alt="Profile Preview">
+
+                    <h1 id="rName">
+                        Your Name
+                    </h1>
+
+                    <p>
+
+                        <strong>Email:</strong>
+
+                        <span id="rEmail">
+                            your@email.com
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>Phone:</strong>
+
+                        <span id="rPhone">
+                            +91 0000000000
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        <strong>LinkedIn:</strong>
+
+                        <a id="rLinkedin"
+                            target="_blank">
+
+                            linkedin.com
+
+                        </a>
+
+                    </p>
+
+                    <p>
+
+                        <strong>GitHub:</strong>
+
+                        <a id="rGithub"
+                            target="_blank">
+
+                            github.com
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+
+
+
+
+                <!-- ABOUT -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Professional Summary
+                    </h2>
+
+                    <p id="rAbout"></p>
+
+                </div>
+
+
+
+
+
+                <!-- SKILLS -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Skills
+                    </h2>
+
+                    <h3 class="resume-sub-heading">
+                        Technical Skills
+                    </h3>
+
+                    <ul id="rTechSkills"></ul>
+
+                    <h3 class="resume-sub-heading">
+                        Soft Skills
+                    </h3>
+
+                    <ul id="rSoftSkills"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- EDUCATION -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Education
+                    </h2>
+
+                    <ul id="rEducation"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- EXPERIENCE -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Experience
+                    </h2>
+
+                    <ul id="rExperience"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- PROJECTS -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Projects
+                    </h2>
+
+                    <div id="rProjects"></div>
+
+                </div>
+
+
+
+
+
+                <!-- CERTIFICATIONS -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Certifications
+                    </h2>
+
+                    <ul id="rCertifications"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- ACHIEVEMENTS -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Achievements
+                    </h2>
+
+                    <ul id="rAchievements"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- SEMINARS -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Seminars & Conferences
+                    </h2>
+
+                    <ul id="rSeminars"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- ACTIVITIES -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Co-Curricular Activities
+                    </h2>
+
+                    <ul id="rActivities"></ul>
+
+                </div>
+
+
+
+
+
+                <!-- HOBBIES -->
+
+                <div class="resume-block">
+
+                    <h2>
+                        Hobbies & Interests
+                    </h2>
+
+                    <ul id="rHobbies"></ul>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+
+            Designed & Developed with ❤️ by Nandini Shukla
+
+        </p>
+
+    </footer>
+
+
+
+
+
+    <!-- JS -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
